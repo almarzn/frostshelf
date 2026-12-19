@@ -1,4 +1,5 @@
 /target
+/dist
 sgdb_key.txt
 # machine-specific build output location
 /.cargo/config.toml

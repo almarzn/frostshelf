@@ -24,6 +24,9 @@ raw-window-handle = "0.6"
 winreg = "0.52"
 window-vibrancy = "0.5"
 
+[build-dependencies]
+winresource = "0.1"
+
 [profile.release]
 opt-level = 3
 lto = "thin"

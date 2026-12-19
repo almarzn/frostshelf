@@ -8,11 +8,27 @@ backdrop: Acrylic by default, with Mica and Tabbed also available.
 Shortcuts are written straight to Steam's `shortcuts.vdf`, so it works fully offline.
 There is no separate database: the VDF is the source of truth.
 
-## Run
+## Install
+
+Download `Frostshelf-Setup-<version>.exe` from the latest
+[Installer workflow run](https://github.com/almarzn/frostshelf/actions/workflows/installer.yml)
+(or from a GitHub release for tagged versions) and run it. It installs **per user, no admin
+needed**, to `%LOCALAPPDATA%\Programs\Frostshelf`, and adds a Start menu entry and an uninstaller.
+
+## Build from source
 
 ```powershell
 cargo run --release
 ```
+
+To build the installer locally, install [Inno Setup 6](https://jrsoftware.org/isinfo.php) and run:
+
+```powershell
+cargo build --release
+& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /DAppVersion=0.1.0 installer\frostshelf.iss
+```
+
+The installer is written to `dist\`.
 
 The SteamGridDB API key is read from the app settings, then the `SGDB_API_KEY` environment
 variable, then `sgdb_key.txt` (next to the exe or in the current folder). `sgdb_key.txt` is

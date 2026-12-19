@@ -20,7 +20,11 @@ fn main() -> eframe::Result<()> {
             .with_inner_size([1280.0, 820.0])
             .with_min_inner_size([960.0, 600.0])
             .with_transparent(true)
-            .with_decorations(false),
+            .with_decorations(false)
+            .with_icon(
+                eframe::icon_data::from_png_bytes(include_bytes!("../assets/icon-256.png"))
+                    .expect("valid embedded icon"),
+            ),
         ..Default::default()
     };
     eframe::run_native(
