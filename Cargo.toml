@@ -1,0 +1,30 @@
+[package]
+name = "frostshelf"
+version = "0.1.0"
+edition = "2021"
+description = "Manage non-Steam games, sync them into your Steam library and dress them with SteamGridDB artwork."
+license = "MIT"
+repository = "https://github.com/almarzn/frostshelf"
+
+[dependencies]
+eframe = { version = "0.29", default-features = false, features = ["default_fonts", "glow", "persistence"] }
+egui_extras = { version = "0.29", features = ["all_loaders", "http"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "ico", "gif"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+crc32fast = "1"
+rfd = "0.15"
+anyhow = "1"
+sysinfo = { version = "0.32", default-features = false, features = ["system"] }
+urlencoding = "2"
+raw-window-handle = "0.6"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.52"
+window-vibrancy = "0.5"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
